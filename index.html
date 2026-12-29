@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>Sortê — Sorteador de Comentários</title>
+  <meta name="description" content="Sorteie comentários do Instagram de forma simples, transparente e elegante." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>sort<span class="brand-accent">ê</span><small>INSTAGRAM DRAW</small></span></a>
+    <div class="top-pill"><span class="live-dot"></span> SORTEIO ALEATÓRIO</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> SORTEIOS COM TRANSPARÊNCIA</div>
+      <h1>O próximo ganhador<br>pode estar <em>aqui.</em></h1>
+      <p>Adicione os comentários da sua publicação e deixe a sorte escolher.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Base de comentários</h2></div>
+          <span class="subtle">Até 700+ comentários</span>
+        </div>
+        <div class="dropzone" id="dropzone">
+          <div class="upload-icon">↥</div>
+          <strong>Importe sua lista</strong>
+          <span>Arraste um arquivo aqui ou <label for="fileInput" class="browse">escolha no computador</label></span>
+          <small>Arquivos .TXT ou .CSV</small>
+          <input id="fileInput" type="file" accept=".txt,.csv,text/plain,text/csv" hidden />
+        </div>
+        <div class="or-divider"><span>OU COLE ABAIXO</span></div>
+        <label class="field-label" for="commentsInput">Comentários / participantes</label>
+        <textarea id="commentsInput" placeholder="@usuario1 — Comentário da publicação&#10;@usuario2 — Quero participar!&#10;@usuario3 — Boa sorte a todos!" spellcheck="false"></textarea>
+        <div class="input-footer"><span id="lineCount">0 linhas identificadas</span><button class="text-button" id="clearBtn" type="button">Limpar lista</button></div>
+        <div class="options">
+          <label class="check-row"><input type="checkbox" id="uniqueUsers" checked><span class="fake-check"></span><span><b>Considerar apenas uma participação por pessoa</b><small>Evita que o mesmo @ apareça mais de uma vez.</small></span></label>
+        </div>
+        <div class="data-status" id="dataStatus"><span class="status-icon">i</span><span>Adicione os comentários para preparar o sorteio.</span></div>
+      </div>
+
+      <div class="panel draw-panel">
+        <div class="panel-heading">
+          <div><span class="step">02</span><h2>Configurar sorteio</h2></div>
+          <span class="secure-tag">✦ JUSTO E ALEATÓRIO</span>
+        </div>
+        <div class="count-card">
+          <div><span class="metric-label">PARTICIPAÇÕES VÁLIDAS</span><strong id="validCount">0</strong></div>
+          <div class="count-symbol">◎</div>
+        </div>
+        <label class="field-label" for="winnerCount">Quantidade de ganhadores</label>
+        <div class="number-control"><button id="minusBtn" type="button" aria-label="Diminuir">−</button><input type="number" min="1" max="700" value="1" id="winnerCount"><button id="plusBtn" type="button" aria-label="Aumentar">+</button></div>
+        <button class="draw-button" id="drawBtn" type="button" disabled><span class="button-spark">✦</span><span id="drawLabel">Sortear ganhador</span><span class="button-arrow">↗</span></button>
+        <p class="draw-hint">O resultado é selecionado aleatoriamente entre as participações válidas.</p>
+        <div class="trust-row"><span>◈</span> Sem cadastro · Sem senha · Sem complicação</div>
+      </div>
+    </section>
+
+    <section class="results panel" id="resultsPanel">
+      <div class="panel-heading">
+        <div><span class="step">03</span><h2>Resultado do sorteio</h2></div>
+        <button id="copyBtn" class="copy-button" type="button" disabled>▢ Copiar resultado</button>
+      </div>
+      <div id="emptyResult" class="empty-result"><div class="trophy">✧</div><strong>Seu resultado aparecerá aqui</strong><span>Quando estiver tudo pronto, clique em “Sortear ganhador”.</span></div>
+      <div id="winnerList" class="winner-list"></div>
+      <div class="history-wrap" id="historyWrap" hidden>
+        <div class="history-title">SORTEIOS ANTERIORES <button id="clearHistory" type="button">Limpar histórico</button></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <footer><span>sortê <b>•</b> feito para sorteios mais simples</span><span>Os dados ficam somente nesta página.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
